@@ -43,7 +43,7 @@ A self-directed lab to learn how access is controlled in a Windows network. I'm 
 - **Issue:** The VM lagged badly.
 - **Cause:** The laptop was using about 85% of its RAM, so memory was the bottleneck. VirtualBox's status bar also showed a green turtle, which means it was running through Windows' Hyper-V layer, which is slow.
 - **Fix:** Closed background apps, turned off the Windows virtualization features that force VirtualBox through Hyper-V, and tuned the VM settings (4 CPUs, 4096 MB RAM, 128 MB video memory, 3D acceleration off, SSD option ticked on the virtual disk).
-- **Result:** [confirm: is the chip icon now showing instead of the turtle?]
+- **Result:**  the chip icon now showing instead of the turtle
 - **Prevention:** Keep the VM files out of OneDrive, shut the VM down properly instead of powering off, and start only the VMs I need.
 
 ## Next steps (Phase 3B)
