@@ -1,2 +1,67 @@
-# windows-server-ad-home-lab
-Windows Server 2022 and Active Directory home lab for IT support and cybersecurity practice
+# Windows Server 2022 and Active Directory Home Lab
+
+A self-directed lab to learn how access is controlled in a Windows network. I'm building it phase by phase to practise everyday IT support tasks (user accounts, groups, permissions, troubleshooting) and to build towards a career in IT support and cybersecurity.
+
+**Status:** in progress. Completed phases are ticked below.
+
+## Environment
+
+| Item | Detail |
+|---|---|
+| Host | Windows laptop, 16 GB RAM |
+| Hypervisor | Oracle VirtualBox |
+| Server VM | `DC01`, Windows Server 2022 (Desktop Experience), 4 GB RAM, 2 CPUs, 50 GB disk |
+| Network | Adapter 1: NAT (internet). Adapter 2: Internal Network `labnet` |
+| Domain | `lab.local` |
+| Server IP | `192.168.10.10` (static, on the internal adapter) |
+
+## Progress
+
+- [x] **Phase 1:** Installed Windows Server 2022 as a VirtualBox VM
+- [x] **Phase 2:** Installed the AD DS role and created a new forest, `lab.local`
+- [x] **Phase 3A:** Created OUs, users and a security group
+- [ ] **Phase 3B:** Password reset, shared folder with group-based permissions, Effective Access checks, disable and re-enable an account
+- [ ] **Phase 4:** Windows client VM joined to the domain, with practice tickets (access denied, account lockout)
+- [ ] **Phase 5:** Group Policy
+- [ ] **Phase 6:** DNS, DHCP and network troubleshooting
+
+## What I built
+
+### Phases 1 and 2: server and domain
+- Created the `DC01` VM and installed Windows Server 2022.
+- Gave the internal adapter a static IP, because a domain controller's address must not change.
+- Installed Active Directory Domain Services and promoted the server to a domain controller for a new forest, `lab.local`.
+
+### Phase 3A: structure, users and groups
+- OU structure: `lab.local > company > sales` and `IT`.
+- Users: Sam Taylor (sales) and Priya Shah (IT).
+- Security group `Sales-Team`, containing Sam.
+
+## Problems and fixes
+
+### VM running slowly
+- **Issue:** The VM lagged badly.
+- **Cause:** The laptop was using about 85% of its RAM, so memory was the bottleneck. VirtualBox's status bar also showed a green turtle, which means it was running through Windows' Hyper-V layer, which is slow.
+- **Fix:** Closed background apps, turned off the Windows virtualization features that force VirtualBox through Hyper-V, and tuned the VM settings (4 CPUs, 4096 MB RAM, 128 MB video memory, 3D acceleration off, SSD option ticked on the virtual disk).
+- **Result:** [confirm: is the chip icon now showing instead of the turtle?]
+- **Prevention:** Keep the VM files out of OneDrive, shut the VM down properly instead of powering off, and start only the VMs I need.
+
+## Next steps (Phase 3B)
+
+1. Reset a user's password and force a change at next logon.
+2. Create a shared folder (`C:\Shares\SalesDocs`) and lock it down with NTFS permissions so only `Sales-Team` has Modify access, applying least privilege.
+3. Use Effective Access to check what each user can do.
+4. Disable and re-enable an account, as in a leaver process.
+
+I'll tick these off and add screenshots as I complete each one.
+
+## What I've learned so far
+
+- A domain controller holds the directory of users and checks logins for the network.
+- OUs organise objects and are where Group Policy applies, while groups give access.
+- Permissions go to groups, so when someone changes team I change one membership instead of every folder.
+- Disabling an account blocks access straight away but keeps the account and its audit trail, and it can be reversed.
+
+## Screenshots
+
+Screenshots are in the `/screenshots` folder. I don't include real passwords or personal data in any of them.
