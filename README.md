@@ -37,6 +37,15 @@ A self-directed lab to learn how access is controlled in a Windows network. I'm 
 - Users: Sam Taylor (sales) and Priya Shah (IT).
 - Security group `Sales-Team`, containing Sam.
 
+### Phase 3B: password reset, shared folder permissions, Effective Access, disable/enable
+- Reset Sam Taylor's password and set "User must change password at next logon".
+- Created a shared folder (`C:\Shares\SalesDocs`) and shared it at the network level.
+- Locked it down on the Security tab: disabled inheritance, removed the default `Users` group, and granted `Sales-Team` Modify access instead, applying least privilege.
+- Used Effective Access to check what each user could do before touching anything:
+  - Sam Taylor (member of Sales-Team): Modify-level access, as expected.
+  - Priya Shah (not a member): no access, as expected.
+- Removed Sam from Sales-Team and re-checked Effective Access, confirmed his access dropped to nothing even though his account itself was untouched. Added him back and confirmed access returned, proving access flows from group membership, not from the user directly.
+- Disabled Sam's account to simulate a leaver process, then re-enabled it, confirming the account, its group
 ## Problems and fixes
 
 ### VM running slowly
@@ -46,12 +55,6 @@ A self-directed lab to learn how access is controlled in a Windows network. I'm 
 - **Result:**  the chip icon now showing instead of the turtle
 - **Prevention:** Keep the VM files out of OneDrive, shut the VM down properly instead of powering off, and start only the VMs I need.
 
-## Next steps (Phase 3B)
-
-1. Reset a user's password and force a change at next logon.
-2. Create a shared folder (`C:\Shares\SalesDocs`) and lock it down with NTFS permissions so only `Sales-Team` has Modify access, applying least privilege.
-3. Use Effective Access to check what each user can do.
-4. Disable and re-enable an account, as in a leaver process.
 
 I'll tick these off and add screenshots as I complete each one.
 
