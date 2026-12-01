@@ -1,70 +1,209 @@
+
 # Windows Server 2022 and Active Directory Home Lab
 
-A self-directed lab to learn how access is controlled in a Windows network. I'm building it phase by phase to practise everyday IT support tasks (user accounts, groups, permissions, troubleshooting) and to build towards a career in IT support and cybersecurity.
+A self-directed Windows Server and Active Directory home lab built to practise practical IT support and foundational cybersecurity skills.
 
-**Status:** in progress. Completed phases are ticked below.
+The project simulates a small business Windows network, including a domain controller, user accounts, security groups, shared-folder permissions, a domain-joined client and Group Policy.
+
+I'm building the lab phase by phase to develop skills in Windows administration, access control, troubleshooting and security configuration.
+
+**Status:** Phases 1–5 completed. Phase 6 is planned.
+
+## Objectives
+
+- Build and manage a Windows Server environment using VirtualBox.
+- Install and configure Active Directory Domain Services (AD DS).
+- Create and manage domain users, groups and organisational units.
+- Apply least-privilege access to shared resources.
+- Join a Windows client to an Active Directory domain.
+- Practise troubleshooting common account and access issues.
+- Configure Group Policy to manage domain users and computers.
+- Develop practical experience relevant to IT support and cybersecurity roles.
 
 ## Environment
 
-| Item | Detail |
+| Component | Configuration |
 |---|---|
 | Host | Windows laptop, 16 GB RAM |
 | Hypervisor | Oracle VirtualBox |
-| Server VM | `DC01`, Windows Server 2022 (Desktop Experience), 4 GB RAM, 2 CPUs, 50 GB disk |
-| Network | Adapter 1: NAT (internet). Adapter 2: Internal Network `labnet` |
+| Server VM | `DC01` |
+| Operating system | Windows Server 2022, Desktop Experience |
+| VM memory | 4 GB RAM |
+| VM processors | 4 CPUs |
+| Virtual disk | 50 GB |
+| Network adapter 1 | NAT for internet access |
+| Network adapter 2 | Internal Network, `labnet` |
 | Domain | `lab.local` |
-| Server IP | `192.168.10.10` (static, on the internal adapter) |
+| Domain controller IP | `192.168.10.10` |
+| Client | Windows client VM joined to `lab.local` |
+
+The server uses a static IP address on the internal network so that the domain controller remains reachable at a consistent address.
 
 ## Progress
 
-- [x] **Phase 1:** Installed Windows Server 2022 as a VirtualBox VM
-- [x] **Phase 2:** Installed the AD DS role and created a new forest, `lab.local`
-- [x] **Phase 3A:** Created OUs, users and a security group
-- [x] **Phase 3B:** Password reset, shared folder with group-based permissions, Effective Access checks, disable and re-enable an account
-- [x] **Phase 4:** Windows client VM joined to the domain, with practice tickets (access denied, account lockout)
-- [x] **Phase 5:** Group Policy
-- [ ] **Phase 6:** DNS, DHCP and network troubleshooting
+- [x] Phase 1: Create and install the Windows Server 2022 VM
+- [x] Phase 2: Install AD DS and create the `lab.local` domain
+- [x] Phase 3A: Create organisational units, users and security groups
+- [x] Phase 3B: Password resets, shared-folder permissions, Effective Access and account disable/re-enable
+- [x] Phase 4: Join a Windows client to the domain and practise troubleshooting
+- [x] Phase 5: Configure and apply Group Policy
+- [ ] Phase 6: DNS, DHCP and network troubleshooting
 
 ## What I built
 
-### Phases 1 and 2: server and domain
-- Created the `DC01` VM and installed Windows Server 2022.
-- Gave the internal adapter a static IP, because a domain controller's address must not change.
-- Installed Active Directory Domain Services and promoted the server to a domain controller for a new forest, `lab.local`.
+### Phase 1: Windows Server 2022 virtual machine
 
-### Phase 3A: structure, users and groups
-- OU structure: `lab.local > company > sales` and `IT`.
-- Users: Sam Taylor (sales) and Priya Shah (IT).
-- Security group `Sales-Team`, containing Sam.
+- Created a Windows Server 2022 virtual machine in Oracle VirtualBox.
+- Installed Windows Server 2022 with Desktop Experience.
+- Configured the virtual machine's network adapters for internet and internal lab connectivity.
+- Set up the server as the foundation for a small Windows domain environment.
 
-### Phase 3B: password reset, shared folder permissions, Effective Access, disable/enable
-- Reset Sam Taylor's password and set "User must change password at next logon".
-- Created a shared folder (`C:\Shares\SalesDocs`) and shared it at the network level.
-- Locked it down on the Security tab: disabled inheritance, removed the default `Users` group, and granted `Sales-Team` Modify access instead, applying least privilege.
-- Used Effective Access to check what each user could do before touching anything:
-  - Sam Taylor (member of Sales-Team): Modify-level access, as expected.
-  - Priya Shah (not a member): no access, as expected.
-- Removed Sam from Sales-Team and re-checked Effective Access, confirmed his access dropped to nothing even though his account itself was untouched. Added him back and confirmed access returned, proving access flows from group membership, not from the user directly.
-- Disabled Sam's account to simulate a leaver process, then re-enabled it, confirming the account, its group
+### Phase 2: Active Directory domain controller
+
+- Configured the internal network adapter with a static IP address.
+- Installed the Active Directory Domain Services (AD DS) role.
+- Promoted the server to a domain controller.
+- Created a new Active Directory forest and domain: `lab.local`.
+- Configured the domain controller as the central directory for the lab's users and computers.
+
+### Phase 3A: Organisational units, users and groups
+
+Created an Active Directory structure to represent a small company.
+
+Example OU structure:
+
+```text
+lab.local
+└── company
+    ├── sales
+    └── IT
+```
+
+Created the following domain accounts:
+
+- Sam Taylor — Sales user
+- Priya Shah — IT user
+
+Created the security group:
+
+- `Sales-Team` — contains Sam Taylor
+
+Practised organising users into OUs and using security groups to manage access.
+
+### Phase 3B: User account and access management
+
+- Reset Sam Taylor's password.
+- Configured the account to require a password change at the next logon.
+- Created a shared folder at `C:\Shares\SalesDocs`.
+- Shared the folder over the network.
+- Configured NTFS permissions to restrict access to the `Sales-Team` security group.
+- Disabled inheritance and removed the default `Users` group from the folder's permissions.
+- Granted `Sales-Team` Modify access, following the principle of least privilege.
+- Used Effective Access to verify the permissions available to different users.
+
+Tested access using group membership:
+
+- Sam Taylor, as a member of `Sales-Team`, had Modify access.
+- Priya Shah, who was not a member of the group, had no access.
+- Removed Sam from `Sales-Team` and confirmed his access was removed.
+- Added Sam back to the group and confirmed access was restored.
+
+This demonstrated how access can be managed through security group membership rather than assigning permissions individually to each user.
+
+Also practised disabling and re-enabling a user account to simulate an employee leaver process.
+
+### Phase 4: Domain-joined Windows client and troubleshooting
+
+- Joined a Windows client virtual machine to the `lab.local` domain.
+- Practised using domain accounts to sign in to a Windows client.
+- Simulated an **access denied** support issue involving access to a shared resource.
+- Practised investigating an **account lockout** scenario.
+- Used the lab to understand how account status, group membership and permissions can affect access to domain resources.
+
+This phase helped develop a structured approach to troubleshooting Windows domain access issues.
+
+### Phase 5: Group Policy
+
+- Configured Group Policy Objects (GPOs) in the Active Directory environment.
+- Applied Group Policy to manage settings for domain users and computers.
+- Practised using centralised policy configuration within a Windows domain.
+- Developed an understanding of how Group Policy can help apply consistent configuration and security settings across an organisation.
+
+Group Policy provides a way for administrators to manage Windows settings centrally rather than configuring each computer individually.
+
 ## Problems and fixes
 
-### VM running slowly
-- **Issue:** The VM lagged badly.
-- **Cause:** The laptop was using about 85% of its RAM, so memory was the bottleneck. VirtualBox's status bar also showed a green turtle, which means it was running through Windows' Hyper-V layer, which is slow.
-- **Fix:** Closed background apps, turned off the Windows virtualization features that force VirtualBox through Hyper-V, and tuned the VM settings (4 CPUs, 4096 MB RAM, 128 MB video memory, 3D acceleration off, SSD option ticked on the virtual disk).
-- **Result:**  the chip icon now showing instead of the turtle
-- **Prevention:** Keep the VM files out of OneDrive, shut the VM down properly instead of powering off, and start only the VMs I need.
+### Virtual machine performance
 
+**Issue:** The Windows Server virtual machine was running slowly and lagging.
 
-I'll tick these off and add screenshots as I complete each one.
+**Investigation:** The host laptop was using a high percentage of its available RAM. VirtualBox was also displaying the green turtle icon, indicating that it was running through the Windows Hyper-V layer.
 
-## What I've learned so far
+**Fixes:**
 
-- A domain controller holds the directory of users and checks logins for the network.
-- OUs organise objects and are where Group Policy applies, while groups give access.
-- Permissions go to groups, so when someone changes team I change one membership instead of every folder.
-- Disabling an account blocks access straight away but keeps the account and its audit trail, and it can be reversed.
+- Closed unnecessary background applications.
+- Adjusted the virtual machine's CPU and memory allocation.
+- Configured the VM with 4 CPUs and 4096 MB RAM.
+- Set video memory to 128 MB.
+- Disabled 3D acceleration.
+- Enabled the SSD option for the virtual disk.
+- Adjusted Windows virtualization settings to prevent VirtualBox from using the Hyper-V layer.
+
+**Result:** Improved virtual machine performance and the VirtualBox chip icon appeared instead of the turtle.
+
+**Prevention:**
+
+- Keep virtual machine files outside OneDrive.
+- Shut down virtual machines properly instead of powering them off.
+- Run only the virtual machines needed for the current task.
+- Monitor host memory usage when running multiple VMs.
+
+## What I've learned
+
+- A domain controller centrally manages directory information and domain authentication.
+- Active Directory allows users and computers to be managed centrally.
+- Organisational units help organise directory objects and apply Group Policy.
+- Security groups simplify access management by allowing permissions to be assigned to groups.
+- NTFS permissions control access to files and folders.
+- Effective Access can help verify the permissions a user actually has.
+- Group membership can determine whether a user can access a shared resource.
+- Disabling an account can prevent access while retaining the account for later review or reactivation.
+- Joining a client to a domain allows it to use centralised accounts and policies.
+- Troubleshooting access issues involves checking account status, group membership and permissions.
+- Group Policy helps administrators apply consistent settings across domain users and computers.
+
+## Next steps: Phase 6
+
+The next phase will focus on networking and troubleshooting.
+
+Planned tasks:
+
+- Learn more about DNS configuration and troubleshooting in an Active Directory environment.
+- Practise DHCP configuration and understand how clients receive network settings.
+- Investigate common network connectivity issues between the client and domain controller.
+- Document troubleshooting steps and solutions as I complete each task.
 
 ## Screenshots
 
-Screenshots are in the `/screenshots` folder. I don't include real passwords or personal data in any of them.
+Screenshots documenting the lab are stored in the `screenshots` folder.
+
+Screenshots are used to demonstrate configuration and progress. I avoid including passwords or unnecessary personal information.
+
+## Skills practised
+
+- Windows Server 2022
+- Active Directory Domain Services
+- Domain controller configuration
+- Active Directory users, groups and OUs
+- Group-based access control
+- NTFS and shared-folder permissions
+- Effective Access verification
+- Windows domain client setup
+- Account and access troubleshooting
+- Group Policy configuration
+- Virtualisation using Oracle VirtualBox
+- Technical documentation and problem-solving
+
+## About
+
+This project is part of my ongoing development towards a career in IT support and cybersecurity. It provides a practical environment to learn Windows administration, access management, troubleshooting and foundational security concepts.
