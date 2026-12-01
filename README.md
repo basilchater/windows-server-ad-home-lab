@@ -20,9 +20,9 @@ A self-directed lab to learn how access is controlled in a Windows network. I'm 
 - [x] **Phase 1:** Installed Windows Server 2022 as a VirtualBox VM
 - [x] **Phase 2:** Installed the AD DS role and created a new forest, `lab.local`
 - [x] **Phase 3A:** Created OUs, users and a security group
-- [ ] **Phase 3B:** Password reset, shared folder with group-based permissions, Effective Access checks, disable and re-enable an account
-- [ ] **Phase 4:** Windows client VM joined to the domain, with practice tickets (access denied, account lockout)
-- [ ] **Phase 5:** Group Policy
+- [x] **Phase 3B:** Password reset, shared folder with group-based permissions, Effective Access checks, disable and re-enable an account
+- [x] **Phase 4:** Windows client VM joined to the domain, with practice tickets (access denied, account lockout)
+- [x] **Phase 5:** Group Policy
 - [ ] **Phase 6:** DNS, DHCP and network troubleshooting
 
 ## What I built
